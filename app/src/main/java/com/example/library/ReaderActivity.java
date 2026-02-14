@@ -79,12 +79,6 @@ public class ReaderActivity extends AppCompatActivity {
     }
 
     private void extendReservation(Reservation reservation) {
-        // Проверяем, не было ли уже продления
-        if (reservation.isExtended()) {
-            Toast.makeText(this, "Бронирование уже было продлено", Toast.LENGTH_SHORT).show();
-            return;
-        }
-
         // Добавляем 2 недели к текущей дате
         Calendar calendar = Calendar.getInstance();
         calendar.setTime(reservation.getDueDate());

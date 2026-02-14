@@ -34,7 +34,7 @@ public class ReservationsFragment extends Fragment {
 
     // Списки для хранения данных
     private List<String> availableBookTitles = new ArrayList<>();
-    private List<Book> availableBooks = new ArrayList<>(); // Храним книги для доступа к ID
+    private List<Book> availableBooks = new ArrayList<>();
 
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
@@ -51,11 +51,11 @@ public class ReservationsFragment extends Fragment {
 
         fabAddReservation = view.findViewById(R.id.fab_add_reservation);
         fabAddReservation.setOnClickListener(v -> {
-            // Сначала загружаем доступные книги
+            // доступные книги
             loadAvailableBooks();
         });
 
-        // Загружаем текущие брони
+        // текущие брони
         loadReservations();
 
         return view;
@@ -78,7 +78,7 @@ public class ReservationsFragment extends Fragment {
                             return;
                         }
 
-                        // Заполняем списки
+                        // списки
                         for (QueryDocumentSnapshot document : task.getResult()) {
                             Book book = new Book();
                             book.setId(document.getId());
@@ -90,7 +90,7 @@ public class ReservationsFragment extends Fragment {
                             availableBookTitles.add(book.getTitle() + " - " + book.getAuthor());
                         }
 
-                        // Показываем диалог с книгами
+                        // диалог с книгами
                         showAddReservationDialog();
 
                     } else {
@@ -107,7 +107,7 @@ public class ReservationsFragment extends Fragment {
         EditText etReaderLogin = dialogView.findViewById(R.id.et_reader_login);
         Spinner spinnerBooks = dialogView.findViewById(R.id.spinner_books);
 
-        // Настраиваем Spinner
+        // Spinner
         ArrayAdapter<String> spinnerAdapter = new ArrayAdapter<>(
                 getContext(),
                 android.R.layout.simple_spinner_item,

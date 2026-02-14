@@ -37,13 +37,13 @@ public class BookAdapter extends RecyclerView.Adapter<BookAdapter.ViewHolder> {
         holder.tvTitle.setText(book.getTitle());
         holder.tvAuthor.setText("Автор: " + book.getAuthor());
 
-        // Отображаем статус книги
+        // статус книги
         String status = "В наличии";
-        int color = 0xFF4CAF50; // Зеленый
+        int color = 0xFF4CAF50;
 
         if ("reserved".equals(book.getStatus())) {
             status = "В брони";
-            color = 0xFFF44336; // Красный
+            color = 0xFFF44336;
         }
 
         holder.tvStatus.setText(status);

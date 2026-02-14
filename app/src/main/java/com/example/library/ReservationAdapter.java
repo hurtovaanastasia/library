@@ -43,14 +43,9 @@ public class ReservationAdapter extends RecyclerView.Adapter<ReservationAdapter.
         SimpleDateFormat sdf = new SimpleDateFormat("dd.MM.yyyy", Locale.getDefault());
         holder.tvDueDate.setText("Срок сдачи: " + sdf.format(reservation.getDueDate()));
 
-        if (reservation.isExtended()) {
-            holder.btnExtend.setEnabled(false);
-            holder.btnExtend.setText("Продлено");
-        } else {
             holder.btnExtend.setEnabled(true);
             holder.btnExtend.setText("Продлить на 2 недели");
             holder.btnExtend.setOnClickListener(v -> listener.onExtendClick(reservation));
-        }
     }
 
     @Override
